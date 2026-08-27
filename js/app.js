@@ -198,6 +198,17 @@
     var wrap = tel.closest('.field');
     var msg = wrap ? wrap.querySelector('.msg') : null;
 
+    var agree = form.querySelector('input[name="agree"]');
+    if (agree && !agree.checked) {
+      var lab = agree.closest('.agree');
+      if (lab) {
+        lab.classList.add('err');
+        agree.addEventListener('change', function () { lab.classList.remove('err'); }, { once: true });
+      }
+      toast('Отметьте согласие на обработку данных');
+      return;
+    }
+
     if (tel.value.replace(/\D/g, '').length < 11) {
       if (wrap) wrap.classList.add('err');
       if (msg) msg.textContent = 'Нужен полный номер: +7 (___) ___-__-__';

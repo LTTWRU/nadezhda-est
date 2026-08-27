@@ -25,10 +25,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800;900&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=38">
+<link rel="stylesheet" href="css/style.css?v=39">
 <noscript><style>.rv{opacity:1!important;transform:none!important}.shot-ph{display:none}</style></noscript>
 </head>
 <body>
@@ -534,8 +531,7 @@
     <div class="team">
       <article class="card person rv">
         <div class="person-photo">
-          <span class="ph"><svg><use href="#i-camera"/></svg> img/team-roman.jpg</span>
-          <img src="img/team-roman.jpg" alt="Роман Михайлович Петроченко, руководитель пансионата" data-ph="1" loading="lazy">
+          <img src="img/team-roman.jpg" alt="Роман Михайлович Петроченко, руководитель пансионата" loading="lazy">
         </div>
         <div>
           <div class="person-name">Роман Михайлович Петроченко</div>
@@ -547,8 +543,7 @@
 
       <article class="card person rv rv-d1">
         <div class="person-photo">
-          <span class="ph"><svg><use href="#i-camera"/></svg> img/team-olga.jpg</span>
-          <img src="img/team-olga.jpg" alt="Ольга Сергеевна Киркина, руководитель по уходу" data-ph="1" loading="lazy">
+          <img src="img/team-olga.jpg" alt="Ольга Сергеевна Киркина, руководитель по уходу" loading="lazy">
         </div>
         <div>
           <div class="person-name">Ольга Сергеевна Киркина</div>
@@ -869,7 +864,7 @@
           </div>
           <div class="contact-i">
             <span class="ico"><svg><use href="#i-chat"/></svg></span>
-            <span><b><a href="https://wa.me/79234411122" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://t.me/+79234411122" target="_blank" rel="noopener">Telegram</a></b><span>Можно прислать выписку или задать вопрос текстом</span></span>
+            <span><b>Мессенджеры: <a href="https://wa.me/79234411122" target="_blank" rel="noopener">WhatsApp</a>, <a href="https://t.me/+79234411122" target="_blank" rel="noopener">Telegram</a></b><span>Можно прислать выписку или задать вопрос текстом</span></span>
           </div>
           <div class="contact-i">
             <span class="ico"><svg><use href="#i-mail"/></svg></span>
@@ -898,8 +893,12 @@
 
             <input class="trap" type="text" id="company" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
 
+                        <label class="agree">
+              <input type="checkbox" name="agree" required>
+              <span>Согласен на обработку персональных данных согласно <a href="politika.html" target="_blank">политике конфиденциальности</a></span>
+            </label>
             <button class="btn btn-primary btn-block btn-lg" type="submit">Жду звонка</button>
-            <p class="small" style="text-align:center;margin-top:.9rem">Нажимая кнопку, вы соглашаетесь с <a href="politika.html" target="_blank">политикой конфиденциальности</a>.<br>Или позвоните сами: <a href="tel:+79234411122" class="tel-link" style="color:var(--blue)">8 923 44-111-22</a></p>
+            <p class="small" style="text-align:center;margin-top:.9rem">Перезвоним в течение 15 минут. Или позвоните сами: <a href="tel:+79234411122" class="tel-link" style="color:var(--blue)">8 923 44-111-22</a></p>
           </form>
         </div>
 
@@ -1016,9 +1015,13 @@
           <span class="msg"></span>
         </div>
         <input class="trap" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+                  <label class="agree">
+            <input type="checkbox" name="agree" required>
+            <span>Согласен на обработку персональных данных согласно <a href="politika.html" target="_blank">политике конфиденциальности</a></span>
+          </label>
         <button class="btn btn-primary btn-block btn-lg" type="submit">Жду звонка</button>
       </form>
-      <p class="modal-fine">Нажимая кнопку, вы соглашаетесь с <a href="politika.html" target="_blank">политикой конфиденциальности</a>. Или позвоните сами: <a class="tel-link" href="tel:+79234411122">8 923 44-111-22</a></p>
+      <p class="modal-fine">Перезвоним в течение 15 минут. Или позвоните сами: <a class="tel-link" href="tel:+79234411122">8 923 44-111-22</a></p>
     </div>
     <div class="modal-ok" hidden>
       <svg><use href="#i-check-circle"/></svg>
@@ -1056,14 +1059,16 @@
   "areaServed": "Новосибирск и Новосибирская область"
 }
 </script>
-<script src="js/app.js?v=38" defer></script>
+<script src="js/app.js?v=39" defer></script>
 
 <script>
 document.addEventListener('submit', function (e) {
   e.preventDefault(); e.stopImmediatePropagation();
+  var f=e.target, a=f.querySelector('input[name="agree"]'), t=f.querySelector('input[type="tel"]');
+  if ((a && !a.checked) || !t || t.value.replace(/\D/g,'').length<11) { alert('Заполните телефон и отметьте согласие'); return; }
   var m=document.querySelector('#callback');
   if (m && !m.hidden) { m.querySelector('.modal-body').hidden=true; m.querySelector('.modal-ok').hidden=false; return; }
-  var card = e.target.closest('.form-card');
+  var card = f.closest('.form-card');
   if (card) { card.classList.add('done'); card.scrollIntoView({block:'center', behavior:'smooth'}); }
 }, true);
 </script>
