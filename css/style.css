@@ -1567,3 +1567,99 @@ html[data-size="xl"] .burger{display:grid}
   box-shadow:0 0 0 3px rgba(34,197,94,.18);
 }
 @media (max-width:720px){ .hero-note{font-size:.9rem;margin-top:.8rem} }
+
+
+/* ==========================================================================
+   47. ГОРОД, ТЕЛЕФОН В ШАПКЕ, МОДАЛЬНОЕ ОКНО
+   Три вещи, которые прямо влияют на заявки: человек должен сразу видеть
+   город, всегда видеть телефон и оставлять номер в одно действие.
+   ========================================================================== */
+
+/* --- Город и адрес под заголовком --- */
+.hero-place{
+  display:inline-flex;align-items:center;gap:.5rem;margin-top:.9rem;
+  font-family:var(--head);font-weight:700;font-size:clamp(1.05rem,1.6vw,1.25rem);
+  letter-spacing:-.01em;color:var(--blue-deep);
+  background:var(--blue-mist);padding:.5rem .9rem;border-radius:var(--r-sm);
+}
+.hero-place svg{width:19px;height:19px;color:var(--blue);flex:none}
+html[data-theme="dark"] .hero-place{color:#BDD0FF}
+.hero-sub{
+  margin-top:.9rem;font-size:clamp(1.05rem,1.5vw,1.2rem);font-weight:600;
+  color:var(--ink);letter-spacing:-.015em;
+}
+.hero .lede{margin-top:.7rem}
+
+/* --- Телефон в шапке: всегда на виду --- */
+.hdr-call{
+  display:inline-flex;align-items:center;gap:.6rem;padding:.35rem .75rem .35rem .4rem;
+  border-radius:12px;border:1.5px solid transparent;transition:background .2s,border-color .2s;
+}
+.hdr-call:hover{background:var(--blue-mist);border-color:var(--blue)}
+.hdr-call-ico{
+  width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:none;
+  background:var(--blue-solid);color:#fff;
+}
+.hdr-call-ico svg{width:19px;height:19px}
+.hdr-tel{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15}
+.hdr-tel .tel-link{font-size:1.06rem;color:var(--ink)}
+.hdr-tel span{font-size:.72rem;color:var(--ink-faint)}
+@media (max-width:1080px){
+  .hdr-call{display:inline-flex;padding:0}
+  .hdr-call .hdr-tel{display:none}
+}
+@media (max-width:720px){
+  .hdr-call-ico{width:44px;height:44px;border-radius:12px}
+}
+
+/* --- Модальное окно --- */
+.modal{position:fixed;inset:0;z-index:130;display:grid;place-items:center;padding:1rem}
+.modal[hidden]{display:none}
+.modal-back{
+  position:absolute;inset:0;background:rgba(8,21,58,.55);
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+  animation:fadeIn .25s var(--ease);
+}
+.modal-card{
+  position:relative;width:min(440px,100%);background:var(--surface);
+  border:1.5px solid var(--hair);border-radius:var(--r-xl);
+  padding:clamp(1.4rem,3vw,2rem);box-shadow:var(--sh-3);
+  animation:popIn .3s var(--ease);max-height:92vh;overflow-y:auto;
+}
+.modal-card::before{content:"";position:absolute;left:0;top:0;width:100%;height:5px;background:var(--tricolor);border-radius:var(--r-xl) var(--r-xl) 0 0}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes popIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.modal-x{
+  position:absolute;top:.85rem;right:.85rem;width:40px;height:40px;border-radius:11px;
+  display:grid;place-items:center;color:var(--ink-faint);border:1.5px solid transparent;
+  transition:color .2s,background .2s,border-color .2s;
+}
+.modal-x:hover{color:var(--blue);background:var(--blue-mist);border-color:var(--blue)}
+.modal-x svg{width:20px;height:20px}
+.modal-card h3{font-family:var(--display);font-weight:600;font-size:clamp(1.25rem,2.2vw,1.5rem);letter-spacing:-.03em;margin-bottom:.5rem}
+.modal-card .kicker{margin-bottom:.8rem}
+.modal-card .field{margin:1.3rem 0 1rem}
+.modal-card .field input{min-height:58px;font-size:1.1rem;font-family:var(--display);letter-spacing:-.02em}
+.modal-fine{font-size:.82rem;color:var(--ink-faint);line-height:1.5;margin-top:.9rem;text-align:center}
+.modal-fine a{color:var(--blue)}
+.modal-ok{text-align:center;padding:1rem 0 .5rem}
+.modal-ok[hidden]{display:none}
+.modal-ok svg{width:56px;height:56px;color:#22C55E;margin:0 auto .9rem}
+.modal-ok b{display:block;font-family:var(--display);font-weight:600;font-size:1.3rem;letter-spacing:-.03em;margin-bottom:.5rem}
+.modal-ok .btn{margin-top:1.2rem}
+body.modal-open{overflow:hidden}
+@media (max-width:720px){
+  .modal{padding:.7rem;align-items:end}
+  .modal-card{width:100%;border-radius:var(--r-xl) var(--r-xl) 14px 14px;padding:1.3rem 1.2rem}
+  .modal-card .field input{min-height:56px}
+}
+
+/* --- Совсем узкие экраны: 320 px --- */
+@media (max-width:360px){
+  .callbar{gap:.4rem;padding:.5rem .55rem;padding-bottom:calc(.5rem + env(safe-area-inset-bottom))}
+  .callbar .btn{font-size:.92rem;padding-inline:.6rem;min-height:50px}
+  .hero-place{font-size:1rem;padding:.45rem .75rem}
+  .brand-name{font-size:.95rem}
+  .brand-mark{width:42px}
+  .hdr .wrap{gap:.3rem}
+}

@@ -169,9 +169,8 @@
     });
   });
 
-  /* ---------- 9. Маска телефона ---------- */
-  var phone = $('#phone');
-  if (phone) {
+  /* ---------- 9. Маска телефона на всех полях ---------- */
+  var maskPhone = function (el) {
     var format = function (v) {
       var d = v.replace(/\D/g, '');
       if (d[0] === '8') d = '7' + d.slice(1);
@@ -184,73 +183,100 @@
       if (d.length >= 9) out += '-' + d.slice(9, 11);
       return out;
     };
-    var handle = function () { phone.value = format(phone.value); };
-    phone.addEventListener('focus', function () { if (!phone.value) phone.value = '+7 ('; });
-    phone.addEventListener('input', handle);
-    phone.addEventListener('blur', function () {
-      if (phone.value.replace(/\D/g, '').length < 2) phone.value = '';
+    el.addEventListener('focus', function () { if (!el.value) el.value = '+7 ('; });
+    el.addEventListener('input', function () { el.value = format(el.value); });
+    el.addEventListener('blur', function () {
+      if (el.value.replace(/\D/g, '').length < 2) el.value = '';
+    });
+  };
+  $$('input[type="tel"]').forEach(maskPhone);
+
+  /* ---------- 10. Отправка заявки ----------
+     Одно поле — телефон. Чем короче форма, тем больше заявок. */
+  var sendLead = function (form, onDone) {
+    var tel = form.querySelector('input[type="tel"]');
+    var wrap = tel.closest('.field');
+    var msg = wrap ? wrap.querySelector('.msg') : null;
+
+    if (tel.value.replace(/\D/g, '').length < 11) {
+      if (wrap) wrap.classList.add('err');
+      if (msg) msg.textContent = 'Нужен полный номер: +7 (___) ___-__-__';
+      tel.focus();
+      tel.addEventListener('input', function () { if (wrap) wrap.classList.remove('err'); }, { once: true });
+      return;
+    }
+
+    var btn = form.querySelector('button[type="submit"]');
+    var label = btn ? btn.innerHTML : '';
+    if (btn) { btn.disabled = true; btn.innerHTML = 'Отправляем…'; }
+
+    fetch(form.getAttribute('action'), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: '',
+        phone: tel.value.trim(),
+        company: (form.querySelector('input[name="company"]') || {}).value || '',
+        page: location.pathname + (form.id === 'cb-form' ? ' (окно звонка)' : '')
+      })
+    })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (jj) { return { ok: r.ok, j: jj }; }); })
+      .then(function (res) {
+        if (!res.ok || !res.j.ok) throw new Error('fail');
+        form.reset();
+        onDone();
+      })
+      .catch(function () { toast('Не удалось отправить. Позвоните нам: 8 923 44-111-22'); })
+      .then(function () { if (btn) { btn.disabled = false; btn.innerHTML = label; } });
+  };
+
+  var form = $('#lead-form');
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      sendLead(form, function () {
+        var card = form.closest('.form-card');
+        if (card) card.classList.add('done');
+      });
     });
   }
 
-  /* ---------- 10. Отправка заявки ---------- */
-  var form = $('#lead-form');
-  if (form) {
-    var card = form.closest('.form-card');
-    var fail = function (field, msg) {
-      var wrap = field.closest('.field');
-      if (!wrap) return;
-      wrap.classList.add('err');
-      var m = $('.msg', wrap);
-      if (m) m.textContent = msg;
-      field.addEventListener('input', function () { wrap.classList.remove('err'); }, { once: true });
+  /* ---------- 10b. Модальное окно «Перезвоните мне» ---------- */
+  var modal = $('#callback');
+  if (modal) {
+    var mBody = $('.modal-body', modal), mOk = $('.modal-ok', modal), lastFocus = null;
+
+    var openModal = function () {
+      lastFocus = document.activeElement;
+      modal.hidden = false;
+      document.body.classList.add('modal-open');
+      mBody.hidden = false; mOk.hidden = true;
+      var f = $('#cb-phone', modal);
+      setTimeout(function () { if (f) f.focus(); }, 120);
+    };
+    var closeModal = function () {
+      modal.hidden = true;
+      document.body.classList.remove('modal-open');
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
     };
 
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      $$('.field.err', form).forEach(function (f) { f.classList.remove('err'); });
-
-      var name = $('#name', form);
-      var tel = $('#phone', form);
-      var agree = $('#agree', form);
-      var ok = true;
-
-      if (name.value.trim().length < 2) { fail(name, 'Напишите, как к вам обращаться'); ok = false; }
-      if (tel.value.replace(/\D/g, '').length < 11) { fail(tel, 'Нужен полный номер: +7 (___) ___-__-__'); ok = false; }
-      if (!agree.checked) { toast('Отметьте согласие на обработку данных'); ok = false; }
-      if (!ok) return;
-
-      var btn = $('button[type="submit"]', form);
-      var label = btn ? btn.innerHTML : '';
-      if (btn) { btn.disabled = true; btn.innerHTML = 'Отправляем…'; }
-
-      var payload = {
-        name: name.value.trim(),
-        phone: tel.value.trim(),
-        who: ($('#care', form) || {}).value || '',
-        msg: ($('#msg', form) || {}).value || '',
-        company: ($('#company', form) || {}).value || '',
-        page: location.pathname
-      };
-
-      fetch(form.getAttribute('action'), {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      })
-        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
-        .then(function (res) {
-          if (!res.ok || !res.j.ok) throw new Error(res.j.error || 'fail');
-          if (card) card.classList.add('done');
-          form.reset();
-          if (history.replaceState) history.replaceState(null, '', '#spasibo');
-        })
-        .catch(function () {
-          toast('Не удалось отправить. Позвоните нам: 8 923 44-111-22');
-        })
-        .then(function () {
-          if (btn) { btn.disabled = false; btn.innerHTML = label; }
-        });
+    $$('[data-cb]').forEach(function (b) {
+      b.addEventListener('click', function (e) { e.preventDefault(); openModal(); });
     });
+    $$('[data-close]', modal).forEach(function (b) {
+      b.addEventListener('click', closeModal);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !modal.hidden) closeModal();
+    });
+
+    var cbForm = $('#cb-form', modal);
+    if (cbForm) {
+      cbForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        sendLead(cbForm, function () { mBody.hidden = true; mOk.hidden = false; });
+      });
+    }
   }
 
   /* ---------- 11. Наверх ---------- */
