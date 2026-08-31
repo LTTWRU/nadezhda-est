@@ -69,43 +69,11 @@
 
   --hdr-h:76px;
 }
-html[data-theme="dark"]{
-  --paper:#0B1526;
-  --bg:#070E1B;
-  --bg-2:#0E1A2E;
-  --surface:#101E33;
-  --surface-2:#0C1728;
-  --navy:#05101F;
-  --navy-2:#0A1E3D;
-  --ink:#E9F0FA;
-  --ink-soft:#A8BAD2;
-  --ink-faint:#8194AF;
-  --blue:#6E9BFF;
-  --blue-deep:#3A72E8;
-  --blue-lite:#9BBAFF;
-  --blue-mist:#132747;
-  --blue-solid:#2D64D8;
-  --red:#FF7286;
-  --red-deep:#E04A61;
-  --red-lite:#FF9AA8;
-  --red-mist:#331520;
-  --hair:#22344F;
-  --hair-2:#1A293F;
-  --glow-blue:rgba(110,155,255,.20);
-  --glow-red:rgba(255,114,134,.18);
-  --tricolor:linear-gradient(90deg,#DDE7F7 0 33.33%,#3A72E8 33.33% 66.66%,#FF7286 66.66% 100%);
-  --sh-1:0 1px 2px rgba(0,0,0,.5);
-  --sh-2:0 14px 40px rgba(0,0,0,.45);
-  --sh-3:0 30px 80px rgba(0,0,0,.62);
-}
 /* Крупный шрифт масштабируем от корня: почти все размеры на сайте заданы
    в rem, поэтому увеличивать нужно именно html, а не body. */
 html{font-size:100%}
-html[data-size="lg"]{font-size:118.75%}   /* 16px → 19px */
-html[data-size="xl"]{font-size:131.25%}   /* 16px → 21px */
-html[data-size="lg"] .lede,html[data-size="xl"] .lede{font-size:1.14rem}
-html[data-size="lg"] .small,html[data-size="xl"] .small,
-html[data-size="lg"] .calc-fine,html[data-size="xl"] .calc-fine{font-size:.95rem}
+   /* 16px → 19px */
+   /* 16px → 21px */
 
 /* ---------- 2. База ---------- */
 *,*::before,*::after{box-sizing:border-box}
@@ -154,7 +122,6 @@ h4{font-weight:700;font-size:1.02rem;letter-spacing:-.008em}
   background:linear-gradient(112deg,var(--blue-deep),var(--blue) 42%,var(--red) 108%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
-html[data-theme="dark"] .grad-text{background:linear-gradient(112deg,#9DBBFF,#7CA0FF 42%,#FF8C97 108%);-webkit-background-clip:text;background-clip:text}
 
 /* ---------- 4. Кнопки и ссылки ---------- */
 .btn{
@@ -167,7 +134,6 @@ html[data-theme="dark"] .grad-text{background:linear-gradient(112deg,#9DBBFF,#7C
 .btn svg{flex:none}
 .btn-primary{color:#fff;background:var(--blue-solid);box-shadow:0 6px 18px var(--glow-blue)}
 .btn-primary:hover{background:var(--blue-deep);transform:translateY(-2px);box-shadow:0 12px 28px var(--glow-blue)}
-html[data-theme="dark"] .btn-primary:hover{background:#1E4FBC}
 .btn-accent{color:#fff;background:var(--red);box-shadow:0 6px 18px var(--glow-red)}
 .btn-accent:hover{background:var(--red-deep);transform:translateY(-2px)}
 .btn-ghost{color:var(--ink);background:var(--surface);border-color:var(--hair)}
@@ -284,13 +250,8 @@ section{position:relative}
 /* Синяя половина эмблемы теряется на тёмном фоне — сажаем знак на белую плашку,
    ровно как иконка приложения в макете. */
 .foot .brand-mark,
-html[data-theme="dark"] .hdr .brand-mark,
-html[data-theme="dark"] .drawer .brand-mark{
-  background:#fff;border-radius:12px;padding:5px 6px;box-sizing:content-box;width:56px;
-}
 .brand-txt{display:flex;flex-direction:column;line-height:1}
 .brand-name{font-family:var(--display);font-weight:700;font-size:1.12rem;letter-spacing:-.03em;color:var(--blue-deep)}
-html[data-theme="dark"] .brand-name{color:#DCE6FF}
 .brand-name em{font-style:normal;color:var(--red)}
 .brand-sub{font-size:.63rem;letter-spacing:.19em;text-transform:uppercase;color:var(--ink-faint);margin-top:.32rem;font-weight:600}
 .nav{display:flex;align-items:center;gap:.1rem;margin-left:auto}
@@ -317,14 +278,27 @@ html[data-theme="dark"] .brand-name{color:#DCE6FF}
 .icon-btn[aria-pressed="true"]{background:var(--blue-solid);border-color:var(--blue-solid);color:#fff}
 .icon-btn[aria-pressed="true"]::after{opacity:0}
 .icon-btn svg{width:20px;height:20px}
-.icon-btn .i-sun{display:none}
-html[data-theme="dark"] .icon-btn .i-sun{display:block}
-html[data-theme="dark"] .icon-btn .i-moon{display:none}
 .hdr-tel{display:flex;flex-direction:column;align-items:flex-end;line-height:1.15;margin-left:.3rem}
 .hdr-tel .tel-link{font-size:1.06rem;color:var(--ink)}
 .hdr-tel .tel-link:hover{color:var(--blue)}
 .hdr-tel span{font-size:.72rem;color:var(--ink-faint)}
 .burger{display:none}
+
+/* Шапка: сначала телефон, меню — во вторую очередь.
+   Номер с призывом занимает место семи пунктов меню, поэтому ниже
+   1320 px меню прячется в бургер: плашка и кнопка заявки важнее. */
+@media (max-width:1320px){
+  .nav{display:none}
+  .burger{display:grid;place-items:center}
+}
+@media (min-width:1081px){
+  .hdr>.wrap{padding-left:24px;padding-right:24px;gap:1rem}
+}
+@media (min-width:1081px){
+  .nav a{padding:.52rem .5rem;font-size:.95rem}
+  .hdr-tel span{font-size:.7rem}
+  .hdr-tel .tel-link{font-size:1.1rem}
+}
 
 .drawer{
   position:fixed;inset:0;z-index:95;background:var(--paper);
@@ -434,9 +408,7 @@ html[data-theme="dark"] .icon-btn .i-moon{display:none}
   font-size:.8rem;font-weight:600;padding:.36rem .68rem;border-radius:var(--r-xs);
   background:var(--blue-mist);color:var(--blue-deep);letter-spacing:-.005em;
 }
-html[data-theme="dark"] .tag{color:#BDD0FF}
 .tag.is-red{background:var(--red-mist);color:var(--red-deep)}
-html[data-theme="dark"] .tag.is-red{color:#FFAFB7}
 .bento-cta{
   grid-column:span 6;display:flex;align-items:center;justify-content:space-between;gap:clamp(1rem,3vw,2.5rem);
   border-radius:var(--r-lg);padding:clamp(1.4rem,2.4vw,2rem);color:#fff;
@@ -472,7 +444,6 @@ html[data-theme="dark"] .tag.is-red{color:#FFAFB7}
   display:flex;gap:1rem;align-items:flex-start;
 }
 .incl-note svg{width:24px;height:24px;color:var(--blue);flex:none;margin-top:.15rem}
-html[data-theme="dark"] .incl-note{background:rgba(124,160,255,.09)}
 
 /* ---------- 14. Распорядок дня ---------- */
 .timeline{position:relative;display:grid;gap:.2rem;max-width:900px;margin-inline:auto}
@@ -482,7 +453,6 @@ html[data-theme="dark"] .incl-note{background:rgba(124,160,255,.09)}
   font-family:var(--display);font-weight:600;font-size:1rem;color:var(--blue-deep);
   text-align:right;letter-spacing:-.02em;
 }
-html[data-theme="dark"] .tl time{color:#A9C3FF}
 .tl-body{position:relative;padding-left:1.1rem}
 .tl-body::before{
   content:"";position:absolute;left:-24px;top:.55em;width:13px;height:13px;border-radius:50%;
@@ -731,8 +701,6 @@ html[data-theme="dark"] .tl time{color:#A9C3FF}
 
 /* ---------- 24. Адаптив ---------- */
 @media (max-width:1080px){
-  .nav{display:none}
-  .burger{display:grid;place-items:center}
   .hdr-tel{display:none}
   .hero-grid{grid-template-columns:1fr;gap:2.4rem}
   .hero-float{left:1rem}
@@ -809,7 +777,6 @@ html[data-theme="dark"] .tl time{color:#A9C3FF}
 .legal .back{margin-bottom:2rem;display:inline-flex}
 .legal-date{font-size:.88rem;color:var(--ink-faint);margin-top:2.6rem;padding-top:1.2rem;border-top:1px solid var(--hair)}
 
-
 /* ---------- 27. Плитки услуг (язык госсервисов) ---------- */
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(.7rem,1.4vw,1.1rem)}
 .tile{
@@ -840,11 +807,9 @@ html[data-theme="dark"] .tl time{color:#A9C3FF}
 }
 .gov-note svg{width:22px;height:22px;color:var(--blue);flex:none;margin-top:.15rem}
 .gov-note p{font-size:.97rem;color:var(--ink-soft)}
-html[data-theme="dark"] .gov-note{background:rgba(110,155,255,.10)}
 
 @media (max-width:1080px){ .tiles{grid-template-columns:repeat(2,1fr)} }
 @media (max-width:720px){ .tiles{grid-template-columns:1fr} }
-
 
 /* ---------- 29. «Сейчас в доме» — фирменный элемент ----------
    Родственники читают такие сайты ночью. Пусть страница честно
@@ -883,13 +848,11 @@ html[data-theme="dark"] .gov-note{background:rgba(110,155,255,.10)}
   text-transform:uppercase;color:#fff;background:var(--blue-solid);padding:.2rem .5rem;border-radius:5px;
   vertical-align:middle;
 }
-html[data-theme="dark"] .tl.is-now .tl-body{background:rgba(110,155,255,.12)}
 
 @media (max-width:1080px){ .now{right:0} }
 @media (max-width:720px){
   .now{position:static;width:auto;margin-top:.9rem;box-shadow:var(--sh-2)}
 }
-
 
 /* ---------- 30. Контраст на тёмно-синих секциях ----------
    Вторичный текст там должен брать светлую пару, иначе тёмно-серый
@@ -913,7 +876,6 @@ html[data-theme="dark"] .tl.is-now .tl-body{background:rgba(110,155,255,.12)}
 .on-navy .tag{background:rgba(157,187,255,.16);color:#CFE0FF}
 .on-navy .tag.is-red{background:rgba(255,114,134,.18);color:#FFC2CB}
 
-
 /* ---------- 31. Белая карточка формы внутри тёмной секции ----------
    Секция задаёт светлый цвет текста — карточка обязана вернуть тёмный,
    иначе введённое имя окажется белым на белом. */
@@ -924,11 +886,8 @@ html[data-theme="dark"] .tl.is-now .tl-body{background:rgba(110,155,255,.12)}
 .field select{appearance:none;-webkit-appearance:none;padding-right:2.6rem;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1.5 7 7.5l6-6' fill='none' stroke='%230D4CD3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   background-repeat:no-repeat;background-position:right 1.05rem center;cursor:pointer}
-html[data-theme="dark"] .field select{
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1.5 7 7.5l6-6' fill='none' stroke='%236E9BFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 .consent{color:var(--ink-soft)}
 .form-ok{color:var(--ink)}
-
 
 /* ---------- 32. Ссылка для клавиатуры ---------- */
 .skip{
@@ -971,7 +930,6 @@ html[data-theme="dark"] .field select{
 .calc-opt span{font-size:.82rem;color:var(--ink-faint);line-height:1.35}
 .calc-opt:has(input:checked){border-color:var(--blue);background:var(--blue-mist)}
 .calc-opt:has(input:checked) b{color:var(--blue-deep)}
-html[data-theme="dark"] .calc-opt:has(input:checked) b{color:#BDD0FF}
 .calc-opt:has(input:focus-visible){outline:3px solid var(--blue-lite);outline-offset:2px}
 
 .calc-out{
@@ -1010,7 +968,6 @@ html[data-theme="dark"] .calc-opt:has(input:checked) b{color:#BDD0FF}
 .cmp thead .own{background:var(--blue-solid);color:#fff}
 .cmp tr:last-child th,.cmp tr:last-child td{border-bottom:0}
 .cmp .yes{display:inline-flex;align-items:center;gap:.45rem;font-weight:600;color:var(--blue-deep)}
-html[data-theme="dark"] .cmp .yes{color:#BDD0FF}
 .cmp .yes svg{width:16px;height:16px;flex:none}
 .cmp .no{color:var(--ink-faint)}
 
@@ -1043,7 +1000,6 @@ html[data-theme="dark"] .cmp .yes{color:#BDD0FF}
   background:url("../img/logo-mark.png") center/contain no-repeat;
 }
 .shot-ph span{color:var(--blue-deep);opacity:.75}
-html[data-theme="dark"] .shot-ph span{color:#9DBBFF}
 
 @media (max-width:1080px){
   /* На узком экране цифра уезжает под опции — прижимаем её к шапке,
@@ -1060,7 +1016,6 @@ html[data-theme="dark"] .shot-ph span{color:#9DBBFF}
   .calc-month{font-size:.95rem}
   .calc-fine{margin-top:.6rem}
 }
-
 
 /* ---------- 37. Пост дежурной смены (первый экран) ----------
    Вместо фотографии — панель дома: время Новосибирска, чем занята смена
@@ -1105,7 +1060,6 @@ html[data-theme="dark"] .shot-ph span{color:#9DBBFF}
   .duty-clock{font-size:2.3rem}
 }
 
-
 /* ---------- 38. Кто отвечает за дом ----------
    Имена и прямой телефон — сильнее любого «команда профессионалов». */
 .team{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,2vw,1.5rem)}
@@ -1139,62 +1093,19 @@ html[data-theme="dark"] .shot-ph span{color:#9DBBFF}
   .person-photo{width:100%;height:auto;aspect-ratio:4/3;border-radius:var(--r-lg)}
 }
 
-
 /* ---------- 39. Контрол «Вид» ----------
    Вместо двух безымянных иконок — один понятный элемент с настройками
    размера текста и оформления. Аудитория у сайта возрастная, такие
    настройки для неё не украшение, а необходимость. */
-.view{position:relative}
-.view-btn{
-  display:inline-flex;align-items:center;gap:.5rem;min-height:46px;padding:0 1rem;
-  border-radius:12px;border:1.5px solid var(--hair);background:var(--surface);
-  color:var(--ink-soft);font-weight:600;font-size:.93rem;
-  transition:color .2s,border-color .2s,background .2s;
-}
-.view-btn svg{width:20px;height:20px}
-.view-btn:hover,.view-btn[aria-expanded="true"]{color:var(--blue);border-color:var(--blue);background:var(--blue-mist)}
-.view-pop{
-  position:absolute;right:0;top:calc(100% + 10px);z-index:90;width:270px;
-  background:var(--surface);border:1.5px solid var(--hair);border-radius:var(--r-lg);
-  box-shadow:var(--sh-3);padding:1.1rem 1.15rem;
-}
-.view-pop[hidden]{display:none}
-.view-title{
-  display:block;font-size:.76rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
-  color:var(--ink-faint);margin-bottom:.55rem;
-}
-.view-title+.seg{margin-bottom:1.1rem}
-.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:.3rem;padding:.3rem;
-  background:var(--surface-2);border:1.5px solid var(--hair);border-radius:12px}
-.seg button{
-  min-height:44px;border-radius:9px;font-weight:600;font-size:.92rem;color:var(--ink-soft);
-  display:grid;place-items:center;transition:background .2s,color .2s;
-}
-.seg button:hover{color:var(--blue)}
-.seg button.on{background:var(--blue-solid);color:#fff}
-.view-note{font-size:.79rem;color:var(--ink-faint);line-height:1.4;margin-top:.2rem}
 @media (max-width:720px){
-  .view-btn{padding:0;width:42px;justify-content:center}
-  .view-btn-txt{display:none}
-  .view-pop{width:min(280px,calc(100vw - 2rem))}
 }
-
 
 /* ---------- 40. Шапка при крупном тексте ----------
    При 21 px в корне меню и телефон перестают помещаться и рвут строку.
    Тем, кому нужен такой размер, важнее читаемость: оставляем логотип,
    «Вид», кнопку заявки и бургер. */
-html[data-size="lg"] .nav a{padding:.5rem .55rem;font-size:.88rem}
-html[data-size="lg"] .hdr-tel .tel-link{font-size:1rem}
-html[data-size="lg"] .hdr-tel span{font-size:.66rem}
-html[data-size="xl"] .nav,
-html[data-size="xl"] .hdr-tel{display:none}
-html[data-size="xl"] .burger{display:grid}
 @media (max-width:1300px){
-  html[data-size="lg"] .nav,html[data-size="lg"] .hdr-tel{display:none}
-  html[data-size="lg"] .burger{display:grid}
 }
-
 
 /* ---------- 41. «Наш дом»: факты как карточки ----------
    На светлой секции тонкие линии выглядели блёкло — даём каждому факту
@@ -1214,7 +1125,6 @@ html[data-size="xl"] .burger{display:grid}
 #dom .fact span{font-size:.92rem;line-height:1.45}
 #dom .split-media{box-shadow:var(--sh-2)}
 @media (max-width:720px){ #dom .facts{grid-template-columns:1fr} }
-
 
 /* ==========================================================================
    42. МОБИЛЬНЫЙ СЛОЙ
@@ -1443,7 +1353,6 @@ html[data-size="xl"] .burger{display:grid}
   .stats{grid-template-columns:1fr}
 }
 
-
 /* --- Свёртки «Что входит в уход» на большом экране раскрыты и выглядят как заголовки --- */
 @media (min-width:721px){
   .incl-col.disc{border:0;background:none;border-radius:0;overflow:visible}
@@ -1463,7 +1372,6 @@ html[data-size="xl"] .burger{display:grid}
   .incl-col.disc > summary i svg{width:18px;height:18px}
   .incl-col .disc-body{padding:0}
 }
-
 
 /* ==========================================================================
    43. МОБИЛЬНЫЙ СЛОЙ, ЧАСТЬ ВТОРАЯ
@@ -1522,7 +1430,7 @@ html[data-size="xl"] .burger{display:grid}
   .topbar-i{padding-block:.5rem}
   .topbar a.topbar-i{min-height:44px;align-items:center}
   .brand{min-height:44px;align-items:center}
-  .icon-btn,.view-btn{min-height:44px}
+  .icon-btn{min-height:44px}
   .person-tel,.link-arrow,.foot li a,.foot-bot a,.contact-i a{
     min-height:44px;display:inline-flex;align-items:center;
   }
@@ -1548,7 +1456,6 @@ html[data-size="xl"] .burger{display:grid}
   .price-disc .disc-body{padding:0}
 }
 
-
 /* --- 44. Верхняя полоса и бейдж на телефоне --- */
 @media (max-width:720px){
   /* Телефон и так в шапке и в нижней панели — в топбаре он лишний */
@@ -1565,17 +1472,14 @@ html[data-size="xl"] .burger{display:grid}
   .hero-badge .dot{margin-left:.15rem}
 }
 
-
 /* На телефоне бегущая строка показывает одно слово и только мельтешит */
 @media (max-width:720px){ .marquee{display:none} }
-
 
 /* --- 45. Таблица сравнения: на телефоне у ячеек нет колоночных ширин --- */
 @media (max-width:720px){
   .cmp tbody th,.cmp thead th,.cmp td{width:auto!important}
   .cmp tbody th{line-height:1.25}
 }
-
 
 /* --- 46. Пояснение под главной кнопкой ---
    Кнопка обещает разговор, строка под ней снимает страх «сейчас начнут продавать». */
@@ -1588,7 +1492,6 @@ html[data-size="xl"] .burger{display:grid}
   box-shadow:0 0 0 3px rgba(34,197,94,.18);
 }
 @media (max-width:720px){ .hero-note{font-size:.9rem;margin-top:.8rem} }
-
 
 /* ==========================================================================
    47. ГОРОД, ТЕЛЕФОН В ШАПКЕ, МОДАЛЬНОЕ ОКНО
@@ -1604,7 +1507,6 @@ html[data-size="xl"] .burger{display:grid}
   background:var(--blue-mist);padding:.5rem .9rem;border-radius:var(--r-sm);
 }
 .hero-place svg{width:19px;height:19px;color:var(--blue);flex:none}
-html[data-theme="dark"] .hero-place{color:#BDD0FF}
 .hero-sub{
   margin-top:.9rem;font-size:clamp(1.05rem,1.5vw,1.2rem);font-weight:600;
   color:var(--ink);letter-spacing:-.015em;
@@ -1686,14 +1588,51 @@ body.modal-open{overflow:hidden}
 }
 
 
-/* --- 48. Согласие на обработку данных ---
-   Требование ФЗ-152: согласие должно быть осознанным действием,
-   поэтому галочка, а не строка мелким шрифтом под кнопкой. */
-.agree{
-  display:flex;gap:.7rem;align-items:flex-start;margin:0 0 1rem;
-  font-size:.86rem;line-height:1.45;color:var(--ink-soft);cursor:pointer;
+
+/* ==========================================================================
+   49. ТЕЛЕФОН: ПЛАШКИ И ПОВЕДЕНИЕ
+   На телефоне номер набирается, на компьютере открывает окно заявки —
+   поэтому подписи под номером разные.
+   ========================================================================== */
+.on-desk{display:inline}
+.on-mob{display:none}
+@media (max-width:900px){
+  .on-desk{display:none}
+  .on-mob{display:inline}
 }
-.agree input{width:22px;height:22px;flex:none;margin-top:.05rem;accent-color:var(--blue-solid);cursor:pointer}
-.agree a{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
-.agree.err span{color:var(--red)}
-@media (max-width:720px){ .agree{font-size:.88rem;gap:.6rem} }
+
+/* крупный номер на первом экране — только на телефоне */
+.hero-tel{display:none}
+@media (max-width:900px){
+  .hero-tel{
+    display:flex;align-items:center;gap:.75rem;text-decoration:none;
+    margin:.9rem 0 1.15rem;padding:.9rem 1.05rem;
+    background:var(--blue-mist);border:1.5px solid var(--blue-lite);border-radius:16px;
+  }
+  .hero-tel svg{width:23px;height:23px;color:var(--blue);flex:none}
+  .hero-tel b{
+    display:block;font-family:var(--display);font-weight:600;
+    font-size:1.55rem;line-height:1.1;letter-spacing:-.01em;color:var(--blue-deep);
+  }
+  .hero-tel i{display:block;font-style:normal;font-size:.83rem;color:var(--ink-soft);margin-top:.2rem}
+}
+
+/* согласие строкой: человеку не нужно ничего дополнительно нажимать */
+.agree-note{
+  font-size:.83rem;line-height:1.5;color:var(--ink-faint);
+  text-align:center;margin-top:.85rem;
+}
+.agree-note a{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
+
+/* окно звонка: разделитель и кнопка с номером */
+.modal-or{
+  display:flex;align-items:center;gap:.85rem;margin:1.2rem 0 .85rem;
+  color:var(--ink-faint);font-size:.85rem;
+}
+.modal-or::before,.modal-or::after{content:"";flex:1;height:1px;background:var(--hair)}
+.btn-call{
+  background:var(--blue-mist);color:var(--blue-deep);border:1.5px solid var(--blue-lite);
+  font-family:var(--display);font-weight:600;font-size:1.3rem;letter-spacing:-.01em;gap:.55rem;
+}
+.btn-call svg{width:22px;height:22px;color:var(--blue)}
+.btn-call:hover{background:#D9E6FF;border-color:var(--blue)}

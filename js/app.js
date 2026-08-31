@@ -7,67 +7,6 @@
 
   var $  = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var store = {
-    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
-    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  };
-
-  /* ---------- 1-2. Контрол «Вид»: тема и размер текста ---------- */
-  var root = document.documentElement;
-
-  var savedTheme = store.get('ne-theme');
-  if (savedTheme) {
-    root.setAttribute('data-theme', savedTheme);
-  } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-    root.setAttribute('data-theme', 'dark');
-  }
-  var savedSize = store.get('ne-size');
-  if (savedSize === 'lg' || savedSize === 'xl') root.setAttribute('data-size', savedSize);
-
-  var pop = $('#view-pop');
-  var viewBtn = $('#view-btn');
-
-  var syncView = function () {
-    var size = root.getAttribute('data-size') || 'md';
-    var theme = root.getAttribute('data-theme') || 'light';
-    $$('[data-size]', pop).forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-size') === size); });
-    $$('[data-theme]', pop).forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-theme') === theme); });
-  };
-
-  var openView = function (open) {
-    if (!pop || !viewBtn) return;
-    pop.hidden = !open;
-    viewBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-  };
-
-  if (pop && viewBtn) {
-    syncView();
-    viewBtn.addEventListener('click', function (e) {
-      e.stopPropagation();
-      openView(pop.hidden);
-    });
-    pop.addEventListener('click', function (e) { e.stopPropagation(); });
-    document.addEventListener('click', function () { openView(false); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') openView(false); });
-
-    $$('[data-size]', pop).forEach(function (b) {
-      b.addEventListener('click', function () {
-        var v = b.getAttribute('data-size');
-        if (v === 'md') root.removeAttribute('data-size'); else root.setAttribute('data-size', v);
-        store.set('ne-size', v);
-        syncView();
-        toast(v === 'md' ? 'Обычный размер текста' : (v === 'lg' ? 'Крупный текст' : 'Очень крупный текст'));
-      });
-    });
-    $$('[data-theme]', pop).forEach(function (b) {
-      b.addEventListener('click', function () {
-        var v = b.getAttribute('data-theme');
-        root.setAttribute('data-theme', v);
-        store.set('ne-theme', v);
-        syncView();
-      });
-    });
-  }
 
   /* ---------- 3. Шапка ---------- */
   var hdr = $('.hdr');
@@ -198,16 +137,6 @@
     var wrap = tel.closest('.field');
     var msg = wrap ? wrap.querySelector('.msg') : null;
 
-    var agree = form.querySelector('input[name="agree"]');
-    if (agree && !agree.checked) {
-      var lab = agree.closest('.agree');
-      if (lab) {
-        lab.classList.add('err');
-        agree.addEventListener('change', function () { lab.classList.remove('err'); }, { once: true });
-      }
-      toast('Отметьте согласие на обработку данных');
-      return;
-    }
 
     if (tel.value.replace(/\D/g, '').length < 11) {
       if (wrap) wrap.classList.add('err');
@@ -273,6 +202,21 @@
 
     $$('[data-cb]').forEach(function (b) {
       b.addEventListener('click', function (e) { e.preventDefault(); openModal(); });
+    });
+
+    /* Компьютер звонить не умеет: клик по номеру открывает окно заявки.
+       На телефоне и планшете номер набирается как обычно. Исключение —
+       ссылки с пометкой data-dial: они звонят всегда. */
+    var canDial = function () {
+      if (!window.matchMedia) return true;
+      return window.matchMedia('(pointer: coarse)').matches ||
+             window.matchMedia('(max-width: 900px)').matches;
+    };
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('a[href^="tel:"]') : null;
+      if (!a || a.hasAttribute('data-dial') || canDial()) return;
+      e.preventDefault();
+      openModal();
     });
     $$('[data-close]', modal).forEach(function (b) {
       b.addEventListener('click', closeModal);
@@ -465,4 +409,25 @@
   /* ---------- 13. Год в подвале ---------- */
   var y = $('#year');
   if (y) y.textContent = new Date().getFullYear();
+})();
+
+
+/* ---------- Показательная копия ----------
+   Настоящие заявки начнут приходить после публикации на домене,
+   здесь форма просто показывает экран благодарности. */
+(function () {
+  document.addEventListener('submit', function (e) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    var f = e.target;
+    var tel = f.querySelector('input[type="tel"]');
+    if (tel && tel.value.replace(/\D/g, '').length < 11) { tel.focus(); return; }
+    var card = f.closest('.form-card');
+    if (card) { card.classList.add('done'); return; }
+    var modal = f.closest('.modal');
+    if (modal) {
+      modal.querySelector('.modal-body').hidden = true;
+      modal.querySelector('.modal-ok').hidden = false;
+    }
+  }, true);
 })();
