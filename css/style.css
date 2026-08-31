@@ -701,7 +701,6 @@ section{position:relative}
 
 /* ---------- 24. Адаптив ---------- */
 @media (max-width:1080px){
-  .hdr-tel{display:none}
   .hero-grid{grid-template-columns:1fr;gap:2.4rem}
   .hero-float{left:1rem}
   .incl{grid-template-columns:repeat(2,1fr);row-gap:2.2rem}
@@ -1527,12 +1526,28 @@ section{position:relative}
 .hdr-tel{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15}
 .hdr-tel .tel-link{font-size:1.06rem;color:var(--ink)}
 .hdr-tel span{font-size:.72rem;color:var(--ink-faint)}
+/* На телефоне номер нужен цифрами: одна трубка ни о чём не говорит.
+   Подписи убираем — в строку помещаются только сами цифры. */
 @media (max-width:1080px){
-  .hdr-call{display:inline-flex;padding:0}
-  .hdr-call .hdr-tel{display:none}
+  .hdr-call{
+    gap:.45rem;padding:.3rem .6rem .3rem .3rem;
+    background:var(--blue-mist);border-color:var(--blue-lite);
+  }
+  .hdr-call .hdr-tel span:not(.tel-link){display:none}
+  .hdr-call .tel-link{font-size:1.02rem;color:var(--blue-deep);white-space:nowrap}
+  .hdr-call-ico{width:34px;height:34px;border-radius:10px}
+  .hdr-call-ico svg{width:17px;height:17px}
 }
-@media (max-width:720px){
-  .hdr-call-ico{width:44px;height:44px;border-radius:12px}
+@media (max-width:640px){
+  /* Имени рядом с номером уже не хватает места — оставляем эмблему:
+     она и есть логотип, а название повторяется на первом экране. */
+  .brand-txt{display:none}
+  .hdr-call .tel-link{font-size:1rem}
+}
+@media (max-width:380px){
+  .hdr-call{padding:.28rem .5rem .28rem .28rem}
+  .hdr-call-ico{width:30px;height:30px}
+  .hdr-call .tel-link{font-size:.95rem}
 }
 
 /* --- Модальное окно --- */
