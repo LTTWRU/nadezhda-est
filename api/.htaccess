@@ -1,0 +1,5 @@
+# Конфиг и журнал заявок недоступны из браузера
+<FilesMatch "^(config\.php|config\.example\.php|.*\.log)$">
+    Require all denied
+</FilesMatch>
+Options -Indexes
